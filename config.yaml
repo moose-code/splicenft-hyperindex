@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: splicenft-indexer
+description: SpliceNFT HyperIndex Indexer - NFT platform with styles and payment splitters
+
+contracts:
+  # Static contracts (dataSources)
+  - name: SpliceStyleNFT
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Minted(uint32 indexed styleTokenId, uint32 cap, string metadataCID)"
+      - event: "Transfer(address indexed from, address indexed to, uint256 indexed tokenId)"
+      - event: "PermanentURI(string _value, uint256 indexed _id)"
+
+  - name: Splice
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Minted(bytes32 indexed origin_hash, uint64 indexed tokenId, uint32 indexed styleTokenId)"
+      - event: "Transfer(address indexed from, address indexed to, uint256 indexed tokenId)"
+
+  # Dynamic contract (template) - registered dynamically via contractRegister
+  - name: ReplaceablePaymentSplitter
+    handler: src/EventHandlers.ts
+    events:
+      - event: "PayeeReplaced(address indexed old, address indexed new_, uint256 shares)"
+      - event: "PaymentReceived(address from, uint256 amount)"
+      - event: "PaymentReleased(address to, uint256 amount)"
+
+chains:
+  - id: 1 # Ethereum Mainnet
+    start_block: 14152892
+    contracts:
+      - name: SpliceStyleNFT
+        address:
+          - 0xEec709ab1e5687B5ffe414D1DfBF35C85B78D3DE
+        start_block: 14152892
+
+      - name: Splice
+        address:
+          - 0xB6D9BA151BcdD9169c8Ccd07DB63F306AA4a5b8E
+        start_block: 14152956
+
+      # ReplaceablePaymentSplitter has no address - it's registered dynamically
+      - name: ReplaceablePaymentSplitter
+        start_block: 14152892
+
+address_format: lowercase

@@ -1,0 +1,77 @@
+# SpliceStyleNFT Events
+
+type SpliceStyleNFT_Minted {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  styleTokenId: BigInt!
+  cap: BigInt!
+  metadataCID: String!
+}
+
+type SpliceStyleNFT_Transfer {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  from: String!
+  to: String!
+  tokenId: BigInt!
+}
+
+type SpliceStyleNFT_PermanentURI {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  value: String!
+  tokenId: BigInt!
+}
+
+# Splice Events
+
+type Splice_Minted {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  origin_hash: String!
+  tokenId: BigInt!
+  styleTokenId: BigInt!
+}
+
+type Splice_Transfer {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  from: String!
+  to: String!
+  tokenId: BigInt!
+}
+
+# ReplaceablePaymentSplitter Events (dynamic contract)
+
+type ReplaceablePaymentSplitter_PayeeReplaced {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contractAddress: String!
+  old: String!
+  new_: String!
+  shares: BigInt!
+}
+
+type ReplaceablePaymentSplitter_PaymentReceived {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contractAddress: String!
+  from: String!
+  amount: BigInt!
+}
+
+type ReplaceablePaymentSplitter_PaymentReleased {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  contractAddress: String!
+  to: String!
+  amount: BigInt!
+}
